@@ -1,0 +1,293 @@
+/* TruthLens Extension Styles */
+/* Professional design, no AI aesthetic */
+
+:root {
+  --truthlens-green: #10b981;
+  --truthlens-amber: #f59e0b;
+  --truthlens-red: #ef4444;
+  --truthlens-gray-50: #f9fafb;
+  --truthlens-gray-100: #f3f4f6;
+  --truthlens-gray-200: #e5e7eb;
+  --truthlens-gray-600: #4b5563;
+  --truthlens-gray-700: #374151;
+  --truthlens-gray-900: #111827;
+}
+
+/* Badge Container */
+.truthlens-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 12px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.truthlens-badge-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Compact Badge */
+.truthlens-badge-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--truthlens-gray-50);
+  border: 1px solid var(--truthlens-gray-200);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--truthlens-gray-700);
+  transition: all 0.2s ease;
+}
+
+.truthlens-badge:hover .truthlens-badge-compact {
+  background: white;
+  border-color: var(--truthlens-gray-600);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.truthlens-emoji {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.truthlens-score {
+  font-variant-numeric: tabular-nums;
+  color: var(--truthlens-gray-600);
+}
+
+/* Color coding by level */
+.truthlens-badge[data-level="high"] .truthlens-badge-compact {
+  border-color: var(--truthlens-green);
+}
+
+.truthlens-badge[data-level="high"]:hover .truthlens-badge-compact {
+  background: #ecfdf5;
+  border-color: var(--truthlens-green);
+}
+
+.truthlens-badge[data-level="medium"] .truthlens-badge-compact {
+  border-color: var(--truthlens-amber);
+}
+
+.truthlens-badge[data-level="medium"]:hover .truthlens-badge-compact {
+  background: #fffbeb;
+  border-color: var(--truthlens-amber);
+}
+
+.truthlens-badge[data-level="low"] .truthlens-badge-compact {
+  border-color: var(--truthlens-red);
+}
+
+.truthlens-badge[data-level="low"]:hover .truthlens-badge-compact {
+  background: #fef2f2;
+  border-color: var(--truthlens-red);
+}
+
+/* Tooltip Panel */
+.truthlens-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: 340px;
+  background: white;
+  border: 1px solid var(--truthlens-gray-200);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.truthlens-badge-expanded .truthlens-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-12px);
+}
+
+/* Tooltip Arrow */
+.truthlens-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 8px 0 8px;
+  border-color: white transparent transparent transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.05));
+}
+
+/* Tooltip Header */
+.truthlens-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--truthlens-gray-100);
+  font-size: 14px;
+  color: var(--truthlens-gray-900);
+}
+
+.truthlens-tooltip-score {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.truthlens-badge[data-level="high"] .truthlens-tooltip-score {
+  color: var(--truthlens-green);
+}
+
+.truthlens-badge[data-level="medium"] .truthlens-tooltip-score {
+  color: var(--truthlens-amber);
+}
+
+.truthlens-badge[data-level="low"] .truthlens-tooltip-score {
+  color: var(--truthlens-red);
+}
+
+/* Tooltip Body */
+.truthlens-tooltip-body {
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--truthlens-gray-700);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.truthlens-reason {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--truthlens-gray-100);
+}
+
+.truthlens-reason:last-child {
+  border-bottom: none;
+}
+
+.truthlens-claims,
+.truthlens-sources {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--truthlens-gray-100);
+}
+
+.truthlens-claims strong,
+.truthlens-sources strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--truthlens-gray-600);
+}
+
+.truthlens-claim,
+.truthlens-source {
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--truthlens-gray-600);
+}
+
+.truthlens-claim {
+  font-style: italic;
+}
+
+/* Tooltip Footer */
+.truthlens-tooltip-footer {
+  padding: 10px 16px;
+  background: var(--truthlens-gray-50);
+  border-top: 1px solid var(--truthlens-gray-100);
+  border-radius: 0 0 12px 12px;
+  text-align: center;
+}
+
+.truthlens-tooltip-footer small {
+  font-size: 11px;
+  color: var(--truthlens-gray-600);
+}
+
+/* Scrollbar styling for tooltip */
+.truthlens-tooltip-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.truthlens-tooltip-body::-webkit-scrollbar-track {
+  background: var(--truthlens-gray-50);
+  border-radius: 3px;
+}
+
+.truthlens-tooltip-body::-webkit-scrollbar-thumb {
+  background: var(--truthlens-gray-200);
+  border-radius: 3px;
+}
+
+.truthlens-tooltip-body::-webkit-scrollbar-thumb:hover {
+  background: var(--truthlens-gray-600);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .truthlens-tooltip {
+    width: 280px;
+  }
+}
+
+/* Accessibility */
+.truthlens-badge:focus-visible {
+  outline: 2px solid var(--truthlens-gray-600);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* Dark mode support (X/Twitter dark theme) */
+@media (prefers-color-scheme: dark) {
+  html[data-theme="dark"] .truthlens-badge-compact,
+  [data-color-mode="dark"] .truthlens-badge-compact {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  html[data-theme="dark"] .truthlens-badge:hover .truthlens-badge-compact,
+  [data-color-mode="dark"] .truthlens-badge:hover .truthlens-badge-compact {
+    background: #0f172a;
+    border-color: #475569;
+  }
+
+  html[data-theme="dark"] .truthlens-tooltip,
+  [data-color-mode="dark"] .truthlens-tooltip {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  html[data-theme="dark"] .truthlens-tooltip-header,
+  [data-color-mode="dark"] .truthlens-tooltip-header {
+    border-bottom-color: #334155;
+    color: #f1f5f9;
+  }
+
+  html[data-theme="dark"] .truthlens-tooltip-body,
+  [data-color-mode="dark"] .truthlens-tooltip-body {
+    color: #cbd5e1;
+  }
+
+  html[data-theme="dark"] .truthlens-tooltip-footer,
+  [data-color-mode="dark"] .truthlens-tooltip-footer {
+    background: #0f172a;
+    border-top-color: #334155;
+  }
+}

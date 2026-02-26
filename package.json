@@ -1,0 +1,23 @@
+{
+  "name": "truthlens",
+  "version": "0.1.0",
+  "description": "Real-time credibility analysis for social media posts and articles",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "chrome-extension",
+    "fact-check",
+    "credibility",
+    "misinformation",
+    "twitter",
+    "x"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/truthlens.git"
+  }
+}
